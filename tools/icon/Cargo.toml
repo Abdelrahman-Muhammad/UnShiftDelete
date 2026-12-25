@@ -1,0 +1,10 @@
+[package]
+name = "icon"
+version = "0.1.0"
+edition = "2021"
+
+# On its own: only needed when the drawing changes.
+[workspace]
+
+[dependencies]
+resvg = { version = "0.45", default-features = false }

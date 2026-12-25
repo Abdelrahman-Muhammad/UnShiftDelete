@@ -1,0 +1,28 @@
+[package]
+name = "undelete-gui"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[[bin]]
+name = "UnShiftDelete"
+path = "src/main.rs"
+
+[features]
+# Drives the window from a script of clicks and saves screenshots. For tests only.
+selftest = []
+
+[dependencies]
+undelete-watch = { path = ".." }
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts"] }
+egui_extras = { version = "0.37", default-features = false, features = ["svg"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "bmp", "webp"] }
+miniz_oxide = "0.8"
+raw-window-handle = "0.6"
+rfd = "0.18"
+tray-icon = { version = "0.29", default-features = false }
+unicode-bidi = "0.3"
+
+[build-dependencies]
+miniz_oxide = "0.8"

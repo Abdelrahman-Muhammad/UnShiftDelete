@@ -1,0 +1,45 @@
+[package]
+name = "undelete-watch"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace]
+members = ["gui"]
+exclude = ["tools"]
+
+[lib]
+name = "undelete_watch"
+
+# Small, except where speed is felt: searching drives and opening pictures and documents.
+# Not `panic = "abort"`: damaged files are read behind `catch_unwind`.
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "s"
+
+[profile.release.package.undelete-watch]
+opt-level = 3
+
+[profile.release.package.miniz_oxide]
+opt-level = 3
+
+[profile.release.package.image]
+opt-level = 3
+
+[profile.release.package.png]
+opt-level = 3
+
+[profile.release.package.fdeflate]
+opt-level = 3
+
+[profile.release.package.zune-jpeg]
+opt-level = 3
+
+[profile.release.package.image-webp]
+opt-level = 3
+
+[profile.release.package.epaint]
+opt-level = 3
